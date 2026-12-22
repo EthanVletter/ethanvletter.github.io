@@ -1,4 +1,5 @@
-// Builds the CV from the site's own content and prints it to public/Ethan-Vletter-Resume.pdf (the site's "Download resume" button):
+// Builds the CV from the site's own content: public/Ethan-Vletter-Resume.pdf (the site's "Download resume" button)
+// and public/Ethan-Vletter-Resume.docx (the same CV as a Word document, scripts/cv-docx.mjs):
 //   npm run cv
 // The job, education, interests and skills come from src/content/profile.ts and src/content/skills.ts, so the CV
 // follows the site (skills: "Day to day" first, the rest under "Have used in the past", as on the site).
@@ -10,6 +11,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { skillGroups } from "../src/content/skills.ts";
 import { profile, timeline } from "../src/content/profile.ts";
+import { writeDocx } from "./cv-docx.mjs";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const dot = (s) => (/[.!?]$/.test(s) ? s : s + ".");
@@ -134,3 +136,12 @@ try {
   rmSync(userData, { recursive: true, force: true });
 }
 console.log(`wrote ${out} (${Math.round(statSync(out).size / 1024)} KB)`);
+
+// ---------- the Word version ----------
+const docx = resolve("public/Ethan-Vletter-Resume.docx");
+await writeDocx(
+  docx,
+  { name: profile.name, role: profile.role, location: profile.location, contact, summary, jobs, education, projects, daily, past, interests },
+  browser,
+);
+console.log(`wrote ${docx} (${Math.round(statSync(docx).size / 1024)} KB)`);
