@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Project } from '../content/projects'
 import { Chip } from './Chip'
-import { ProjectShot } from './ProjectShot'
+import { ProjectMeta, ProjectShot } from './ProjectShot'
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
@@ -12,7 +12,8 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     >
       <span className="pt-1 font-mono text-xs text-[var(--muted)] transition-colors group-hover:text-pink">{String(index + 1).padStart(2, '0')}</span>
       <div>
-        <h3 className="flex items-start justify-between gap-4 font-serif text-2xl font-medium">
+        <ProjectMeta project={project} />
+        <h3 className="mt-1 flex items-start justify-between gap-4 font-serif text-2xl font-medium">
           {project.title}
           <ArrowUpRight size={22} className="mt-1 shrink-0 text-[var(--muted)] transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-pink sm:hidden" />
         </h3>

@@ -21,8 +21,9 @@ const summary =
   "Software developer with a BSc in Computer Science from the University of Pretoria, building software solutions and full-stack web apps that make everyday life as efficient as possible. I like figuring out how things work, I enjoy a complex problem, and I care about making what I build feel fast and simple to use.";
 const projects = [
   { title: "Portfolio website", tag: "Personal project &middot; React, TypeScript, Vite, Tailwind CSS", when: "ethanvletter.co.za", points: ["My own site, with a live canvas animation and a pre-rendered home page for a fast first load."] },
-  { title: "B.R.A.D., Bot to Report Abusive Domains", tag: "University project &middot; Capstone, DevOps engineer", when: "2025", points: ["A cybersecurity web app that analyses potentially malicious URLs with containerised microservices. Ran Docker, GitHub workflows and CI/CD."] },
-  { title: "MPDB, Mini Project Database", tag: "University project &middot; Group project", when: "2025", points: ["A NoSQL-inspired database modelled on popular distributed databases. Managed the Git repositories and built frontend parts."] },
+  { title: "noted.notes", tag: "Personal project &middot; VS Code extension, JavaScript", when: "2026", points: ["A local VS Code extension that opens a plain .notes file as a to-do board and note tiles."] },
+  { title: "The Free Range Fund", tag: "Personal project &middot; Next.js, TypeScript, Prisma, SQLite", when: "In progress", points: ["A spending tracker and TFSA planner."] },
+  { title: "B.R.A.D., Bot to Report Abusive Domains", tag: "University project &middot; Capstone, DevOps engineer", when: "2025", points: ["A web app that analyses malicious URLs with containerised microservices. Ran Docker and CI/CD."] },
 ];
 const contact = [
   { v: "ethanvletter.co.za", href: "https://ethanvletter.co.za" },

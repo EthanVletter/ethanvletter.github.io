@@ -1,24 +1,26 @@
-﻿import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { profile } from '../content/profile'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { useTheme } from '../hooks/useTheme'
 
+// most links scroll to a section of the home page; the blog is its own page (/blog), not a home section
 const links = [
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'blog', label: 'Blog' },
-  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience', to: '/#experience' },
+  { id: 'projects', label: 'Projects', to: '/#projects' },
+  { id: 'skills', label: 'Skills', to: '/#skills' },
+  { id: 'blog', label: 'Blog', to: '/blog' },
+  { id: 'about', label: 'About', to: '/#about' },
 ]
-const ids = links.map((l) => l.id)
+const ids = links.filter((l) => l.to.startsWith('/#')).map((l) => l.id)
 
 export function Header() {
   const [open, setOpen] = useState(false)
   const { toggle } = useTheme()
   const { pathname } = useLocation()
-  const active = useScrollSpy(ids, pathname === '/')
+  const spied = useScrollSpy(ids, pathname === '/')
+  const active = pathname.startsWith('/blog') ? 'blog' : spied
 
   useEffect(() => {
     if (!open) return
@@ -41,7 +43,7 @@ export function Header() {
           {links.map((l) => (
             <li key={l.id}>
               <Link
-                to={`/#${l.id}`}
+                to={l.to}
                 aria-current={active === l.id ? 'true' : undefined}
                 className={`relative py-2 text-sm transition-colors hover:text-[var(--text)] ${active === l.id ? 'text-[var(--text)]' : 'text-[var(--muted)]'}`}
               >
@@ -69,9 +71,9 @@ export function Header() {
 
       {open && (
         <ul className="border-t border-[var(--border)] px-4 pb-4 md:hidden">
-          {[...links, { id: 'contact', label: profile.contactLabel }].map((l) => (
+          {[...links, { id: 'contact', label: profile.contactLabel, to: '/#contact' }].map((l) => (
             <li key={l.id}>
-              <Link to={`/#${l.id}`} onClick={() => setOpen(false)} className="block py-3 text-base">
+              <Link to={l.to} onClick={() => setOpen(false)} className="block py-3 text-base">
                 {l.label}
               </Link>
             </li>
