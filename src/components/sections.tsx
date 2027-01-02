@@ -1,12 +1,9 @@
-﻿import { ArrowRight, Briefcase, Check, Copy, Download, GraduationCap, Mail } from 'lucide-react'
+import { Briefcase, Check, Copy, Download, GraduationCap, Mail } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { posts } from '../content/posts'
 import { profile, timeline } from '../content/profile'
 import { projects } from '../content/projects'
 import { skillGroups } from '../content/skills'
 import { Chip } from './Chip'
-import { PostCard } from './PostCard'
 import { ProjectCard } from './ProjectCard'
 import { Reveal } from './Reveal'
 import { Section } from './Section'
@@ -103,27 +100,9 @@ export function Education() {
   return <Experience id="education" eyebrow="02 / Education" title="Education" items={timeline.filter((t) => t.type === 'education')} />
 }
 
-export function BlogPreview() {
-  return (
-    <Section id="blog" eyebrow="05 / Writing" title="From the blog">
-      <div className="border-t border-[var(--border)]">
-        {posts.slice(0, 3).map((p, i) => (
-          <Reveal key={p.slug} delay={i * 0.08}>
-            <PostCard post={p} />
-          </Reveal>
-        ))}
-      </div>
-      <Link to="/blog" className="group mt-8 inline-flex items-center gap-1 text-sm text-accent-strong dark:text-accent">
-        <span className="link">All posts</span>
-        <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-[3px]" />
-      </Link>
-    </Section>
-  )
-}
-
 export function About() {
   return (
-    <Section id="about" eyebrow="06 / About" title="About me">
+    <Section id="about" eyebrow="05 / About" title="About me">
       <div className="grid gap-10 md:grid-cols-[2fr_1fr]">
         <Reveal className="space-y-4 text-[var(--muted)]">
           {profile.about.map((p) => <p key={p}>{p}</p>)}
@@ -150,7 +129,7 @@ export function Contact() {
     }
   }
   return (
-    <Section id="contact" eyebrow="07 / Contact" title="Let's talk">
+    <Section id="contact" eyebrow="06 / Contact" title="Let's talk">
       <Reveal>
         <p className="max-w-xl text-lg text-[var(--muted)]">
           I would love to hear from you. Email is the quickest way to reach me.

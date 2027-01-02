@@ -15,7 +15,7 @@ export function ProjectShot({ project, className = '' }: { project: Project; cla
           className="h-full w-full object-cover object-top transition-transform duration-500 ease-[var(--ease-ui)] group-hover:scale-[1.03]"
         />
       ) : (
-        <div aria-hidden className="flex h-full flex-col transition-transform duration-500 ease-[var(--ease-ui)] group-hover:scale-[1.03]">
+        <div aria-hidden className="relative flex h-full flex-col transition-transform duration-500 ease-[var(--ease-ui)] group-hover:scale-[1.03]">
           <div className="flex items-center gap-1 border-b border-[var(--border)] px-2.5 py-2">
             {[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 rounded-full bg-[var(--border)]" />)}
           </div>
@@ -29,8 +29,23 @@ export function ProjectShot({ project, className = '' }: { project: Project; cla
               <div className="h-1.5 w-5/6 rounded-full bg-[var(--border)]" />
             </div>
           </div>
+          {project.status && (
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs text-pink">{project.status}</span>
+            </span>
+          )}
         </div>
       )}
     </div>
+  )
+}
+
+/** 'Personal project', plus the status badge for unfinished work */
+export function ProjectMeta({ project }: { project: Project }) {
+  return (
+    <p className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--muted)]">
+      {project.kind}
+      {project.status && <span className="rounded-full border border-pink/40 px-2 py-0.5 text-pink">{project.status}</span>}
+    </p>
   )
 }

@@ -5,7 +5,7 @@ export const profile = {
   hero: {
     label: 'Software Developer',
     headline: 'Ethan Vletter',
-    subline: 'I build software solutions and full-stack web apps that make everyday life as efficient as possible.',
+    subline: 'I build software solutions and full-stack web apps that make everyday life as efficient as possible. "I can make it happen."',
   },
   // the second fact under the hero, beside 'Based in' (set to null to show only 'Based in')
   focus: { label: 'Focus', value: 'Full-stack development' } as { label: string; value: string } | null,
